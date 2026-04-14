@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Firebase Presentation SPA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="M12 2l1.9 5.1L19 9l-5.1 1.9L12 16l-1.9-5.1L5 9l5.1-1.9L12 2z"></path>
+    </symbol>
+    <symbol id="icon-layers" viewBox="0 0 24 24">
+      <path d="M12 3l9 4.5-9 4.5-9-4.5L12 3zm-9 9l9 4.5 9-4.5M3 16.5L12 21l9-4.5"></path>
+    </symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+      <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+      <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+      <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+    </symbol>
+    <symbol id="icon-key" viewBox="0 0 24 24">
+      <path d="M14 8a5 5 0 1 1-1.8 3.8L21 20.5V22h-2l-1.5-1.5L16 22h-2v-2l-1.2-1.2A5 5 0 0 1 14 8z"></path>
+    </symbol>
+    <symbol id="icon-database" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="6" rx="7" ry="3"></ellipse>
+      <path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path>
+    </symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24">
+      <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"></path>
+    </symbol>
+    <symbol id="icon-cloud" viewBox="0 0 24 24">
+      <path d="M7 18a4 4 0 0 1-.5-8 6.5 6.5 0 0 1 12.6-1.8A4.5 4.5 0 1 1 18 18H7z"></path>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 3l7 3v5c0 5-3.4 8.8-7 10-3.6-1.2-7-5-7-10V6l7-3z"></path>
+    </symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24">
+      <path d="M10 14l4-4M8 17H6a4 4 0 0 1 0-8h3M16 7h2a4 4 0 1 1 0 8h-3"></path>
+    </symbol>
+    <symbol id="icon-balance" viewBox="0 0 24 24">
+      <path d="M12 4v16M5 8h14M8 8l-3 6h6l-3-6zm8 0l-3 6h6l-3-6zM9 20h6"></path>
+    </symbol>
+    <symbol id="icon-rocket" viewBox="0 0 24 24">
+      <path d="M14 4c3 0 6 3 6 6-4 2-7 5-9 9-3 0-5-2-5-5 4-2 7-5 8-10z"></path>
+      <path d="M9 15l-4 4M8 20l-1 1M5 17l-1 1"></path>
+    </symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24">
+      <path d="M4 19h16M7 16V9M12 16V5M17 16v-3"></path>
+    </symbol>
+    <symbol id="icon-fire" viewBox="0 0 24 24">
+      <path d="M12 3c2 3 1 4.5-.5 6.5C9.8 11.3 9 12.6 9 14a3 3 0 0 0 6 0c0-1.3-.6-2.4-1.8-3.8-.8 1.8-2 2.8-3.2 3.3.2-2.1 1.7-3.8 3-5.3C14.9 6 15.6 4.8 12 3z"></path>
+      <path d="M12 21a6 6 0 0 1-6-6c0-2.4 1-4.4 2.8-6.2"></path>
+    </symbol>
+  </svg>
+
+  <div class="page-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-block">
+        <p class="eyebrow">Interactive Deck</p>
+        <h1>Firebase</h1>
+        <p class="brand-copy">A presentation-style walkthrough of Firebase for modern product teams, from backend services to deployment strategy.</p>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="sidebarMenu">
+        Presentation Outline
+      </button>
+
+      <nav class="sidebar-nav" id="sidebarMenu" aria-label="Presentation outline">
+        <a href="#intro" class="nav-link active" data-icon="spark"><span class="nav-step">01</span><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-spark"></use></svg></span><span class="nav-text">Introduction</span></a>
+        <a href="#baas" class="nav-link" data-icon="layers"><span class="nav-step">02</span><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-layers"></use></svg></span><span class="nav-text">Why BaaS</span></a>
+        <a href="#architecture" class="nav-link" data-icon="grid"><span class="nav-step">03</span><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-grid"></use></svg></span><span class="nav-text">Architecture</span></a>
+        <a href="#services" class="nav-link" data-icon="fire"><span class="nav-step">04</span><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-fire"></use></svg></span><span class="nav-text">Core Services</span></a>
+        <a href="#auth" class="nav-link" data-icon="key"><span class="nav-step">05</span><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-key"></use></svg></span><span class="nav-text">Authentication</span></a>
+        <a href="#data" class="nav-link" data-icon="database"><span class="nav-step">06</span><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-database"></use></svg></span><span class="nav-text">Data</span></a>
+        <a href="#functions" class="nav-link" data-icon="bolt"><span class="nav-step">07</span><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-bolt"></use></svg></span><span class="nav-text">Functions</span></a>
+        <a href="#hosting" class="nav-link" data-icon="cloud"><span class="nav-step">08</span><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-cloud"></use></svg></span><span class="nav-text">Hosting</span></a>
+        <a href="#security" class="nav-link" data-icon="shield"><span class="nav-step">09</span><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-shield"></use></svg></span><span class="nav-text">Security</span></a>
+        <a href="#integrations" class="nav-link" data-icon="link"><span class="nav-step">10</span><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-link"></use></svg></span><span class="nav-text">Integrations</span></a>
+        <a href="#tradeoffs" class="nav-link" data-icon="balance"><span class="nav-step">11</span><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-balance"></use></svg></span><span class="nav-text">Tradeoffs</span></a>
+        <a href="#practices" class="nav-link" data-icon="rocket"><span class="nav-step">12</span><span class="nav-icon"><svg viewBox="0 0 24 24"><use href="#icon-rocket"></use></svg></span><span class="nav-text">Best Practices</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-card">
+          <p>Presentation Progress</p>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <strong id="slideIndicator">01 / 12</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="deck" id="deck">
+      <header class="topbar">
+        <div class="topbar-copy">
+          <p class="eyebrow">Canva-style SPA presentation</p>
+          <p class="topbar-title" id="currentSlideTitle">Introduction</p>
+          <p class="topbar-subtitle" id="currentSlideMeta">Slide 01 · Platform overview, scope, and why teams choose Firebase</p>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="topbar-note">Use arrow keys to move through slides</div>
+          <button class="ghost-button" id="prevButton" type="button">Previous</button>
+          <button class="primary-button" id="nextButton" type="button">Next</button>
+        </div>
+      </header>
+
+      <section class="slide hero-slide visible" id="intro" data-title="Introduction" data-meta="Slide 01 · Platform overview, scope, and why teams choose Firebase">
+        <div class="slide-top reveal">
+          <div class="slide-chip">
+            <span class="slide-number">01</span>
+            <span class="slide-name">Overview</span>
+          </div>
+          <div class="icon-badge"><svg viewBox="0 0 24 24"><use href="#icon-spark"></use></svg></div>
+        </div>
+
+        <div class="slide-grid">
+          <div class="slide-copy reveal">
+            <p class="eyebrow">Platform Overview</p>
+            <h2>What Firebase is and why teams use it.</h2>
+            <p class="lead">Firebase is Google’s application platform for web and mobile teams that want authentication, data storage, cloud logic, hosting, analytics, and scaling support in one connected ecosystem. It is especially valuable when a team wants to launch quickly without building every backend layer from scratch.</p>
+
+            <div class="hero-metrics">
+              <article class="metric-card">
+                <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-bolt"></use></svg></div>
+                <strong>Build Faster</strong>
+                <span>Prebuilt backend services reduce setup time and infrastructure overhead.</span>
+              </article>
+              <article class="metric-card">
+                <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-chart"></use></svg></div>
+                <strong>Ship Smarter</strong>
+                <span>Client SDKs, security rules, and deployment tools shorten the path to production.</span>
+              </article>
+              <article class="metric-card">
+                <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-rocket"></use></svg></div>
+                <strong>Scale Gradually</strong>
+                <span>Teams can start simple and expand into serverless logic, storage, and integrations.</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="hero-panel reveal">
+            <div class="glass-card spotlight-card">
+              <div class="card-title-row">
+                <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-fire"></use></svg></div>
+                <p class="panel-label">Presentation Goals</p>
+              </div>
+              <ul class="bullet-list">
+                <li>Understand what Firebase is and where it fits in the stack.</li>
+                <li>Learn the main services used to build real applications.</li>
+                <li>See how authentication, databases, functions, and hosting work together.</li>
+                <li>Review best practices, tradeoffs, and when Firebase is the right choice.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="baas" data-title="Why BaaS" data-meta="Slide 02 · Why Backend-as-a-Service matters to product teams">
+        <div class="slide-top reveal">
+          <div class="slide-chip">
+            <span class="slide-number">02</span>
+            <span class="slide-name">Why BaaS</span>
+          </div>
+          <div class="icon-badge"><svg viewBox="0 0 24 24"><use href="#icon-layers"></use></svg></div>
+        </div>
+
+        <div class="section-heading reveal">
+          <p class="eyebrow">Backend-As-A-Service</p>
+          <h2>Why Backend-as-a-Service matters.</h2>
+          <p>BaaS platforms provide managed backend capabilities such as databases, authentication, file storage, and APIs, so developers can avoid building every backend layer from scratch. That makes them especially useful for MVPs, fast-moving startups, and teams that want to spend more time on product experience than infrastructure maintenance.</p>
+        </div>
+
+        <div class="card-grid triple">
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-spark"></use></svg></div>
+              <h3>Why It Matters</h3>
+            </div>
+            <p>Startups, student teams, and product squads can move from idea to prototype quickly because core backend features are already available as managed services.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-chart"></use></svg></div>
+              <h3>Business Value</h3>
+            </div>
+            <p>BaaS reduces operational load, shortens release cycles, and lowers the need for a large backend team during early growth.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-fire"></use></svg></div>
+              <h3>Firebase’s Role</h3>
+            </div>
+            <p>Firebase is one of the most popular BaaS platforms because it combines real-time data, hosting, serverless functions, and identity tools in one developer-friendly environment.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="slide" id="architecture" data-title="Architecture" data-meta="Slide 03 · How Firebase apps are typically structured">
+        <div class="slide-top reveal">
+          <div class="slide-chip">
+            <span class="slide-number">03</span>
+            <span class="slide-name">Architecture</span>
+          </div>
+          <div class="icon-badge"><svg viewBox="0 0 24 24"><use href="#icon-grid"></use></svg></div>
+        </div>
+
+        <div class="section-heading reveal">
+          <p class="eyebrow">System Design</p>
+          <h2>How Firebase apps are structured.</h2>
+          <p>Firebase apps usually connect directly from the client to managed Firebase services through SDKs, while security rules and serverless functions protect data and business logic. This reduces the amount of custom API code a team has to maintain while still keeping sensitive operations under control.</p>
+        </div>
+
+        <div class="architecture-flow reveal">
+          <div class="flow-node">Web or Mobile App</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">Firebase SDK</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-node">Auth / Database / Storage / Functions / Hosting</div>
+        </div>
+
+        <div class="card-grid double">
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-link"></use></svg></div>
+              <h3>Core Idea</h3>
+            </div>
+            <p>The frontend talks directly to Firebase services using secure SDKs, which can eliminate much of the custom REST API work found in traditional architectures.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-shield"></use></svg></div>
+              <h3>Protection Layer</h3>
+            </div>
+            <p>Security rules determine who can read or write data, and Cloud Functions can handle validation, automation, webhooks, and privileged backend operations.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="slide" id="services" data-title="Services" data-meta="Slide 04 · The main Firebase services and what they do">
+        <div class="slide-top reveal">
+          <div class="slide-chip">
+            <span class="slide-number">04</span>
+            <span class="slide-name">Services</span>
+          </div>
+          <div class="icon-badge"><svg viewBox="0 0 24 24"><use href="#icon-fire"></use></svg></div>
+        </div>
+
+        <div class="section-heading reveal">
+          <p class="eyebrow">Platform Capabilities</p>
+          <h2>The core services at a glance.</h2>
+          <p>Firebase groups identity, databases, storage, serverless logic, analytics, and hosting into one platform, which makes it easier to compose complete app workflows without stitching together many separate vendors on day one.</p>
+        </div>
+
+        <div class="service-stack">
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-key"></use></svg></div>
+              <h3>Authentication</h3>
+            </div>
+            <p>Handles user sign-up, sign-in, identity providers, session management, and secure access control for your application.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-database"></use></svg></div>
+              <h3>Cloud Firestore</h3>
+            </div>
+            <p>A scalable NoSQL document database built for structured app data, flexible queries, and offline-capable client applications.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-bolt"></use></svg></div>
+              <h3>Realtime Database</h3>
+            </div>
+            <p>A JSON tree database optimized for live synchronization, presence systems, and fast event-driven updates.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-cloud"></use></svg></div>
+              <h3>Cloud Storage</h3>
+            </div>
+            <p>Stores large files such as images, videos, PDFs, and user uploads with security rules and reliable cloud-backed delivery.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="slide" id="auth" data-title="Authentication" data-meta="Slide 05 · Sign-in methods, identity flows, and user access">
+        <div class="slide-top reveal">
+          <div class="slide-chip">
+            <span class="slide-number">05</span>
+            <span class="slide-name">Authentication</span>
+          </div>
+          <div class="icon-badge"><svg viewBox="0 0 24 24"><use href="#icon-key"></use></svg></div>
+        </div>
+
+        <div class="section-heading reveal">
+          <p class="eyebrow">Identity Layer</p>
+          <h2>How users sign in.</h2>
+          <p>Authentication is more than logging in. It shapes onboarding, session control, permissions, trust, and how securely users move through the product after they create an account.</p>
+        </div>
+
+        <div class="card-grid double">
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-key"></use></svg></div>
+              <h3>Email and Password</h3>
+            </div>
+            <p>This is simple to implement and familiar to users. It works well for traditional account systems and internal dashboards when password reset and verification flows are configured correctly.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-link"></use></svg></div>
+              <h3>OAuth Providers</h3>
+            </div>
+            <p>OAuth lets users sign in with providers such as Google, GitHub, Microsoft, or Apple, reducing friction and improving onboarding speed.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-spark"></use></svg></div>
+              <h3>Social Logins</h3>
+            </div>
+            <p>Social sign-in options like Google or Facebook can boost conversion by letting users authenticate with accounts they already trust.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-shield"></use></svg></div>
+              <h3>Why It Matters</h3>
+            </div>
+            <p>Firebase standardizes account creation, token handling, and identity state, which saves significant backend effort and keeps auth flows consistent.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="slide" id="data" data-title="Data" data-meta="Slide 06 · Choosing between Firestore and Realtime Database">
+        <div class="slide-top reveal">
+          <div class="slide-chip">
+            <span class="slide-number">06</span>
+            <span class="slide-name">Data</span>
+          </div>
+          <div class="icon-badge"><svg viewBox="0 0 24 24"><use href="#icon-database"></use></svg></div>
+        </div>
+
+        <div class="section-heading reveal">
+          <p class="eyebrow">Database Strategy</p>
+          <h2>Choosing the right database.</h2>
+          <p>Firestore and Realtime Database are both NoSQL, but they solve different problems. The right choice depends on how your app reads, writes, syncs, and structures data over time.</p>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="glass-card reveal">
+            <p class="comparison-label">Cloud Firestore</p>
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-grid"></use></svg></div>
+              <h3>Structured and scalable</h3>
+            </div>
+            <ul class="bullet-list">
+              <li>Organizes data into collections and documents.</li>
+              <li>Supports richer queries and hierarchical modeling.</li>
+              <li>Works well for dashboards, content apps, and collaborative tools.</li>
+            </ul>
+          </article>
+          <article class="glass-card reveal">
+            <p class="comparison-label">Realtime Database</p>
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-bolt"></use></svg></div>
+              <h3>Instant and event-driven</h3>
+            </div>
+            <ul class="bullet-list">
+              <li>Stores data as one large JSON tree.</li>
+              <li>Excels at live updates, presence, and lightweight sync.</li>
+              <li>Fits chats, live tracking, and fast multiplayer-style state.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="glass-card highlight-card reveal">
+          <div class="card-title-row">
+            <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-balance"></use></svg></div>
+            <h3>How to choose</h3>
+          </div>
+          <p>Use Firestore when you need flexible documents, scalable querying, and cleaner structure. Use Realtime Database when millisecond synchronization and simple live state are the top priority.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="functions" data-title="Functions" data-meta="Slide 07 · Serverless logic, automation, and protected backend tasks">
+        <div class="slide-top reveal">
+          <div class="slide-chip">
+            <span class="slide-number">07</span>
+            <span class="slide-name">Functions</span>
+          </div>
+          <div class="icon-badge"><svg viewBox="0 0 24 24"><use href="#icon-bolt"></use></svg></div>
+        </div>
+
+        <div class="section-heading reveal">
+          <p class="eyebrow">Serverless Logic</p>
+          <h2>Serverless backend logic.</h2>
+          <p>Cloud Functions let you run backend logic without managing servers. They are useful when the client should not perform sensitive work directly or when backend automation needs to react reliably to events.</p>
+        </div>
+
+        <div class="card-grid triple">
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-spark"></use></svg></div>
+              <h3>Common Use Cases</h3>
+            </div>
+            <p>Send emails, validate payments, process uploads, trigger notifications, or update derived data after a database change.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-link"></use></svg></div>
+              <h3>Event Driven</h3>
+            </div>
+            <p>Functions can react to Firestore writes, auth events, HTTP requests, scheduled jobs, and external webhooks.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-shield"></use></svg></div>
+              <h3>Why It Helps</h3>
+            </div>
+            <p>Teams keep sensitive code off the client while still benefiting from a serverless, pay-for-usage backend model.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="slide" id="hosting" data-title="Hosting" data-meta="Slide 08 · Deploying, serving, and iterating on web apps">
+        <div class="slide-top reveal">
+          <div class="slide-chip">
+            <span class="slide-number">08</span>
+            <span class="slide-name">Hosting</span>
+          </div>
+          <div class="icon-badge"><svg viewBox="0 0 24 24"><use href="#icon-cloud"></use></svg></div>
+        </div>
+
+        <div class="section-heading reveal">
+          <p class="eyebrow">Delivery Layer</p>
+          <h2>Deploying modern web apps.</h2>
+          <p>Hosting is not just about putting files online. It affects load speed, security, release workflow, and how confidently a team can push updates without breaking the user experience.</p>
+        </div>
+
+        <div class="card-grid double">
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-rocket"></use></svg></div>
+              <h3>Deployment Flow</h3>
+            </div>
+            <p>Build the frontend, deploy with Firebase CLI, and serve static assets globally through a CDN with HTTPS support.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-chart"></use></svg></div>
+              <h3>Developer Experience</h3>
+            </div>
+            <p>It is especially effective for SPAs because routing, caching, preview channels, and simple rollouts can be configured quickly.</p>
+          </article>
+        </div>
+
+        <div class="hosting-steps reveal">
+          <div class="step-pill">Code</div>
+          <div class="step-pill">Build</div>
+          <div class="step-pill">Deploy</div>
+          <div class="step-pill">Serve via CDN</div>
+          <div class="step-pill">Iterate Fast</div>
+        </div>
+      </section>
+
+      <section class="slide" id="security" data-title="Security" data-meta="Slide 09 · Security rules, validation, and production safety">
+        <div class="slide-top reveal">
+          <div class="slide-chip">
+            <span class="slide-number">09</span>
+            <span class="slide-name">Security</span>
+          </div>
+          <div class="icon-badge"><svg viewBox="0 0 24 24"><use href="#icon-shield"></use></svg></div>
+        </div>
+
+        <div class="section-heading reveal">
+          <p class="eyebrow">Security And Governance</p>
+          <h2>Protecting data and access.</h2>
+          <p>Because Firebase apps often talk directly to backend services, security has to be designed into the data layer itself, not added later as a thin wrapper around it.</p>
+        </div>
+
+        <div class="card-grid triple">
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-shield"></use></svg></div>
+              <h3>Rules First</h3>
+            </div>
+            <p>Every read and write should be explicitly allowed based on authentication state, user roles, or document ownership.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-key"></use></svg></div>
+              <h3>Validate Data</h3>
+            </div>
+            <p>Security rules should check field shapes, ownership, and expected constraints instead of trusting the client completely.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-balance"></use></svg></div>
+              <h3>Least Privilege</h3>
+            </div>
+            <p>Grant the minimum access needed. Avoid broad open rules, especially in production apps.</p>
+          </article>
+        </div>
+
+        <div class="glass-card reveal">
+          <div class="card-title-row">
+            <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-chart"></use></svg></div>
+            <h3>Operational Best Practices</h3>
+          </div>
+          <p>Use the Emulator Suite for testing, separate development and production environments, protect admin workflows with Cloud Functions, and review rules regularly as your schema evolves.</p>
+        </div>
+      </section>
+
+      <section class="slide" id="integrations" data-title="Integrations" data-meta="Slide 10 · Connecting Firebase to external tools and platforms">
+        <div class="slide-top reveal">
+          <div class="slide-chip">
+            <span class="slide-number">10</span>
+            <span class="slide-name">Integrations</span>
+          </div>
+          <div class="icon-badge"><svg viewBox="0 0 24 24"><use href="#icon-link"></use></svg></div>
+        </div>
+
+        <div class="section-heading reveal">
+          <p class="eyebrow">Ecosystem Fit</p>
+          <h2>Connecting Firebase to other tools.</h2>
+          <p>Most production apps depend on more than one platform. Firebase becomes more useful when it can exchange data with payments, messaging, analytics, reporting, and custom business systems.</p>
+        </div>
+
+        <div class="card-grid double">
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-cloud"></use></svg></div>
+              <h3>Platform Integrations</h3>
+            </div>
+            <p>Firebase commonly connects with Google Cloud services, analytics tools, payment providers, email platforms, and REST or GraphQL APIs.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-bolt"></use></svg></div>
+              <h3>How Integrations Happen</h3>
+            </div>
+            <p>Cloud Functions often acts as the bridge, calling external APIs, transforming data, and keeping secrets away from the browser.</p>
+          </article>
+        </div>
+
+        <div class="integration-cloud reveal">
+          <span>Google Cloud</span>
+          <span>Stripe</span>
+          <span>SendGrid</span>
+          <span>Slack</span>
+          <span>REST APIs</span>
+          <span>GitHub</span>
+        </div>
+      </section>
+
+      <section class="slide" id="tradeoffs" data-title="Tradeoffs" data-meta="Slide 11 · Strengths, tradeoffs, and where Firebase fits best">
+        <div class="slide-top reveal">
+          <div class="slide-chip">
+            <span class="slide-number">11</span>
+            <span class="slide-name">Tradeoffs</span>
+          </div>
+          <div class="icon-badge"><svg viewBox="0 0 24 24"><use href="#icon-balance"></use></svg></div>
+        </div>
+
+        <div class="section-heading reveal">
+          <p class="eyebrow">Decision Criteria</p>
+          <h2>Where Firebase fits best.</h2>
+          <p>Firebase is excellent for many modern applications, but it is still a product choice with architectural consequences. Good teams evaluate both speed and long-term fit before committing deeply.</p>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="glass-card reveal">
+            <p class="comparison-label">Advantages</p>
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-rocket"></use></svg></div>
+              <h3>Where Firebase shines</h3>
+            </div>
+            <ul class="bullet-list">
+              <li>Fast setup for authentication, storage, hosting, and databases.</li>
+              <li>Strong SDK experience for web and mobile applications.</li>
+              <li>Excellent for MVPs, internal tools, and real-time experiences.</li>
+              <li>Serverless scaling reduces infrastructure management.</li>
+            </ul>
+          </article>
+          <article class="glass-card reveal">
+            <p class="comparison-label">Limitations</p>
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-balance"></use></svg></div>
+              <h3>Where caution is needed</h3>
+            </div>
+            <ul class="bullet-list">
+              <li>Some workloads need more custom backend control than Firebase offers.</li>
+              <li>NoSQL modeling can be less intuitive for relational use cases.</li>
+              <li>Costs can rise if reads, writes, or storage patterns are inefficient.</li>
+              <li>Vendor coupling may matter for complex enterprise architectures.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="slide" id="practices" data-title="Best Practices" data-meta="Slide 12 · Recommended patterns for reliable Firebase apps">
+        <div class="slide-top reveal">
+          <div class="slide-chip">
+            <span class="slide-number">12</span>
+            <span class="slide-name">Best Practices</span>
+          </div>
+          <div class="icon-badge"><svg viewBox="0 0 24 24"><use href="#icon-rocket"></use></svg></div>
+        </div>
+
+        <div class="section-heading reveal">
+          <p class="eyebrow">Modern Delivery Guidance</p>
+          <h2>How to use Firebase well.</h2>
+          <p>The most successful Firebase projects treat the platform as a foundation, not a shortcut. Good structure, careful security, and predictable scaling patterns matter from the beginning.</p>
+        </div>
+
+        <div class="card-grid triple">
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-database"></use></svg></div>
+              <h3>Design Data Early</h3>
+            </div>
+            <p>Model collections and documents carefully, limit expensive reads, and keep denormalized data purposeful.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-shield"></use></svg></div>
+              <h3>Secure Everything</h3>
+            </div>
+            <p>Write strict rules, avoid exposing secrets on the client, and shift privileged operations into Cloud Functions.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-chart"></use></svg></div>
+              <h3>Plan For Scale</h3>
+            </div>
+            <p>Monitor usage, structure indexes thoughtfully, and test real traffic patterns before they become expensive.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-spark"></use></svg></div>
+              <h3>Build Great UX</h3>
+            </div>
+            <p>Take advantage of offline support, optimistic UI patterns, and real-time updates where they truly improve the experience.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-layers"></use></svg></div>
+              <h3>Separate Environments</h3>
+            </div>
+            <p>Use dedicated development and production projects so testing never leaks into live user data.</p>
+          </article>
+          <article class="glass-card reveal">
+            <div class="card-title-row">
+              <div class="mini-icon"><svg viewBox="0 0 24 24"><use href="#icon-link"></use></svg></div>
+              <h3>Know When To Extend</h3>
+            </div>
+            <p>Firebase is strongest when paired with clear domain logic, integrations, and architecture boundaries that match the product’s complexity.</p>
+          </article>
+        </div>
+
+        <div class="closing-panel reveal">
+          <p class="eyebrow">Closing Message</p>
+          <h3>Firebase is most powerful when used as a strategic platform, not just a shortcut.</h3>
+          <p>It enables rapid delivery, real-time experiences, and a smaller backend footprint, but the best results come from strong data design, strict security, and thoughtful product architecture.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
